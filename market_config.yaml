@@ -1,0 +1,48 @@
+# Market Intelligence Module - Therapy Context Configuration
+# Update this file to match the therapy area of your segmentation analysis.
+# The module will query open-source data APIs based on these parameters.
+
+indication:
+  name: "Obesity"
+  mesh_terms: ["Obesity", "Anti-Obesity Agents"]
+  icd10_codes: ["E66"]
+
+drugs:
+  approved:
+    - name: "semaglutide"
+      brand: ["Wegovy", "Ozempic", "Rybelsus"]
+    - name: "tirzepatide"
+      brand: ["Zepbound", "Mounjaro"]
+    - name: "liraglutide"
+      brand: ["Saxenda"]
+  pipeline:
+    - name: "orforglipron"
+      sponsor: "Eli Lilly"
+    - name: "GSBR-1290"
+      sponsor: "Structure Therapeutics"
+    - name: "VK2735"
+      sponsor: "Viking Therapeutics"
+
+targets:
+  - gene_symbol: "GLP1R"
+    ensembl_id: "ENSG00000112164"
+
+search_terms:
+  pubmed: ["GLP-1 obesity treatment", "oral GLP-1 agonist", "anti-obesity medication adherence"]
+  clinical_trials: ["obesity", "weight loss", "anti-obesity"]
+
+# Optional: path to segmentation report for cross-referencing
+segmentation_report: "../reference/Obesity_Consumer_Segmentation_Profiles_6Segments_03032026.md"
+
+report:
+  title: "Obesity GLP-1 Market Intelligence"
+  date_range_years: 3
+
+# Collector toggles - set false to skip a source
+collectors:
+  clinicaltrials: true
+  openfda: true
+  pubmed: true
+  opentargets: true
+  cms: true
+  dailymed: true
